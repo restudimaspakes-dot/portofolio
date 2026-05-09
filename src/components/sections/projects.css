@@ -1,0 +1,56 @@
+/* Container Utama Masonry */
+.my-masonry-grid {
+  display: flex;
+  /* Margin kiri negatif untuk menetralkan padding-left kolom pertama */
+  margin-left: -24px; 
+  width: auto;
+}
+
+/* Kolom Masonry */
+.my-masonry-grid_column {
+  padding-left: 24px; /* Ini adalah jarak antar foto (Horizontal) */
+  background-clip: padding-box;
+}
+
+/* Styling Gambar agar rapat */
+.my-masonry-grid_column img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Jarak vertikal antar kartu proyek */
+/* Sesuaikan class ini dengan div yang membungkus foto di komponen JSX */
+.my-masonry-grid_column > div {
+  margin-bottom: 24px;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS (HP) --- */
+@media (max-width: 768px) {
+  .my-masonry-grid {
+    margin-left: -12px; /* Perkecil gap di tablet/HP */
+  }
+  
+  .my-masonry-grid_column {
+    padding-left: 12px; /* Gap lebih rapat di HP agar foto lebih besar */
+  }
+
+  .my-masonry-grid_column > div {
+    margin-bottom: 12px; /* Jarak vertikal juga diperkecil */
+  }
+}
+
+/* Khusus layar sangat kecil */
+@media (max-width: 480px) {
+  .my-masonry-grid {
+    margin-left: -8px; 
+  }
+  
+  .my-masonry-grid_column {
+    padding-left: 8px; 
+  }
+
+  .my-masonry-grid_column > div {
+    margin-bottom: 8px;
+  }
+}
